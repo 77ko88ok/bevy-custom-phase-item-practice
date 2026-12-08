@@ -1,5 +1,8 @@
 use bevy_custom_phase_item_practice::*;
 
+mod custom_item;
+use custom_item::*;
+
 fn main() {
 
     let mut app = App::new();
