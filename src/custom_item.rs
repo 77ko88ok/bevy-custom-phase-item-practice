@@ -5,6 +5,11 @@ pub const SHADER_ASSET_PATH: &str = "shaders/custom_phase_item_annotated.wesl";
 mod vertex;
 use vertex::Vertex;
 
+mod item_buffers;
+use item_buffers::CustomPhaseItemBuffers;
+
+mod pipeline;
+pub use pipeline::CustomPhasePipeline;
 
 /// マーカーコンポーネント
 /// メインワールドのエンティティに付与し、カスタムフェーズアイテム描画に含める
@@ -15,14 +20,6 @@ use vertex::Vertex;
 #[extract_app(RenderApp)]
 pub struct CustomRenderedEntity;
 
-// GPUバッファリソース
-// CPUからアップロードされたGPU頂点バッファとインデックスバッファを保持する李祖s－巣
-#[derive(Resource)]
-struct CustomPhaseItemBuffers {
-    vertices: RawBufferVec<Vertex>,
-    indices: RawBufferVec<u32>,
-}
-
 pub fn prepare_custom_phase_item_buffers(mut commands: Commands) {
     commands.init_resource::<CustomPhaseItemBuffers>();
 }
@@ -32,7 +29,7 @@ pub struct PendingCustomPhaseItemQueues(pub PendingQueues);
 
 
 // 本サンプルでは三角形を描写
-static VERTICES: [Vertex; 3] = [
+pub static VERTICES: [Vertex; 3] = [
     Vertex::new(
         Vec3::new(-0.866, -0.5, 0.5), 
         Vec3::new(1.0, 0.0, 0.0)

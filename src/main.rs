@@ -2,9 +2,11 @@ use bevy_custom_phase_item_practice::*;
 
 mod custom_item;
 mod setup;
-use custom_item::*;
-use setup::setup;
 
+use custom_item::{
+    pipeline::CustomPhasePipeline
+};
+use setup::setup;
 
 
 fn main() {
