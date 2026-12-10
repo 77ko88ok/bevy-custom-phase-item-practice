@@ -1,5 +1,6 @@
 # to do
-- setup
+- [x] setup
+- [ ] feature
 
 # to learn
 - dirtyspecializations.iter_to_queue
