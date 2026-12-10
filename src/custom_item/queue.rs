@@ -29,7 +29,7 @@ pub fn queue_custom_phase_item(
 
     for (view, view_visible_entities, msaa) in views.iter() {
 
-        let Some(Opaque_phase) = 
+        let Some(opaque_phase) = 
             opaque_render_phases.get_mut(&view.retained_view_entity) else {
                 continue;
             };

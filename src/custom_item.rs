@@ -5,9 +5,7 @@ pub const SHADER_ASSET_PATH: &str = "shaders/custom_phase_item_annotated.wesl";
 pub mod vertex;
 use vertex::Vertex;
 
-mod item_buffers;
-use item_buffers::CustomPhaseItemBuffers;
-
+pub mod item_buffers;
 pub mod specializer;
 pub mod pipeline;
 pub mod rendering_command;
@@ -21,10 +19,6 @@ pub mod queue;
 #[component(on_add = visibility::add_visibility_class::<CustomRenderedEntity>)]
 #[extract_app(RenderApp)]
 pub struct CustomRenderedEntity;
-
-pub fn prepare_custom_phase_item_buffers(mut commands: Commands) {
-    commands.init_resource::<CustomPhaseItemBuffers>();
-}
 
 #[derive(Default, Deref, DerefMut, Resource)]
 pub struct PendingCustomPhaseItemQueues(pub PendingQueues);

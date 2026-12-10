@@ -3,7 +3,7 @@ use bevy_custom_phase_item_practice::*;
 pub struct CustomPhaseSpecializer;
 
 #[derive(Copy, Clone, PartialEq, Eq, Hash, SpecializerKey)]
-pub struct CustomPhaseKey(Msaa);
+pub struct CustomPhaseKey(pub Msaa);
 
 impl Specializer<RenderPipeline> for CustomPhaseSpecializer {
 

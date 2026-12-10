@@ -8,7 +8,7 @@ use custom_item::{
     CustomRenderedEntity,
     PendingCustomPhaseItemQueues,
     rendering_command::DrawCustomPhaseItemCommands,
-    prepare_custom_phase_item_buffers,
+    item_buffers::prepare_custom_phase_item_buffers,
     queue::queue_custom_phase_item,
 
 };
