@@ -2,11 +2,12 @@ use bevy_custom_phase_item_practice::*;
 
 use crate::custom_item::SHADER_ASSET_PATH;
 use crate::custom_item::specializer::CustomPhaseSpecializer;
+use crate::custom_item::vertex::Vertex;
 
 
 #[derive(Resource)]
 pub struct CustomPhasePipeline {
-    variants: Variants<RenderPipeline, CustomPhaseSpecializer>,
+    pub variants: Variants<RenderPipeline, CustomPhaseSpecializer>,
 }
 
 impl FromWorld for CustomPhasePipeline {

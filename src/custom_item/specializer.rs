@@ -3,7 +3,7 @@ use bevy_custom_phase_item_practice::*;
 pub struct CustomPhaseSpecializer;
 
 #[derive(Copy, Clone, PartialEq, Eq, Hash, SpecializerKey)]
-struct CustomPhaseKey(Msaa);
+pub struct CustomPhaseKey(Msaa);
 
 impl Specializer<RenderPipeline> for CustomPhaseSpecializer {
 
@@ -17,7 +17,7 @@ impl Specializer<RenderPipeline> for CustomPhaseSpecializer {
 
     ) -> Result<Canonical<Self::Key>, BevyError> {
         
-        descriptor.multisample.count = key.0,samples();
+        descriptor.multisample.count = key.0.samples();
 
         Ok(key)
 

@@ -8,8 +8,12 @@ use crate::custom_item::{
 // CPUからアップロードされたGPU頂点バッファ（VBO）とインデックスバッファ（IBO）を保持するリソース
 #[derive(Resource)]
 pub struct CustomPhaseItemBuffers {
-    vertices: RawBufferVec<Vertex>, // Bevyの単純データ向けGPUバッファラッパー
-    indices: RawBufferVec<u32>,
+    pub vertices: RawBufferVec<Vertex>, // Bevyの単純データ向けGPUバッファラッパー
+    pub indices: RawBufferVec<u32>,
+}
+
+pub fn prepare_custom_phase_item_buffers(mut commands: Commands) {
+    commands.init_resource::<CustomPhaseItemBuffers>();
 }
 
 impl FromWorld for CustomPhaseItemBuffers {

@@ -1,5 +1,7 @@
 use bevy_custom_phase_item_practice::*;
 
+use crate::custom_item::item_buffers::CustomPhaseItemBuffers;
+
 // レンダリングコマンド
 // GPU描画パスTrackedRenddress内で実際のバッファバインドとドローコールを発行する
 pub struct DrawCustomPhaseItem;
@@ -38,7 +40,7 @@ impl<P> RenderCommand<P> for DrawCustomPhaseItem where P: PhaseItem, {
         );
 
         // インデックスバッファをバインド
-        pass.set_index_buffer{
+        pass.set_index_buffer(
             custom_phase_item_buffers
             .indices
             .buffer()
@@ -47,7 +49,7 @@ impl<P> RenderCommand<P> for DrawCustomPhaseItem where P: PhaseItem, {
 
             IndexFormat::Uint32,
 
-        };
+        );
 
         // インデックス描画を実行
         // 0～3の3インデックス、1インスタンス
@@ -60,7 +62,7 @@ impl<P> RenderCommand<P> for DrawCustomPhaseItem where P: PhaseItem, {
 }
 
 // レンダーパイプラインの設定SetItemPipelineと、自作バッファバインド・描画DrawCustomPhaseItemを受持実行するタプル
-type DrawCustomPhaseItemCommands = (
+pub type DrawCustomPhaseItemCommands = (
     SetItemPipeline,
     DrawCustomPhaseItem,
 );

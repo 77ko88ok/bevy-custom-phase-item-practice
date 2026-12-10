@@ -1,6 +1,15 @@
 use bevy_custom_phase_item_practice::*;
 
+use crate::custom_item::pipeline::CustomPhasePipeline;
+use crate::custom_item::rendering_command::DrawCustomPhaseItemCommands;
+use crate::custom_item::CustomRenderedEntity;
+use crate::custom_item::specializer::CustomPhaseKey;
+
+
 // 可視判断されたCustomRenderedEntityを、Opaque3dフェーズのbinに加える
+
+#[derive(Default, Deref, DerefMut, Resource)]
+pub struct PendingCustomPhaseItemQueues(pub PendingQueues);
 
 pub fn queue_custom_phase_item(
 
