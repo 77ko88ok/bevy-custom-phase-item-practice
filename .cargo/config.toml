@@ -5,7 +5,7 @@ rustflags = ["-Z", "threads=8"]
 codegen-backend = true
 
 [profile.dev]
-codegen-backend = "cranelift"
+codegen-backend = "cranelift" # "cranelift"
 
 [profile.dev.package."*"]
-codegen-backend = "cranelift" #"llvm"
+codegen-backend = "cranelift" # "cranelift" #"llvm"

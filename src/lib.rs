@@ -28,6 +28,8 @@ pub use bevy::{
 
     prelude::*,
 
+    log::LogPlugin,
+
     render::{
         camera::{
             DirtySpecializations,

@@ -3,13 +3,10 @@ use bevy_custom_phase_item_practice::*;
 use crate::custom_item::pipeline::CustomPhasePipeline;
 use crate::custom_item::rendering_command::DrawCustomPhaseItemCommands;
 use crate::custom_item::CustomRenderedEntity;
+use crate::custom_item::PendingCustomPhaseItemQueues;
 use crate::custom_item::specializer::CustomPhaseKey;
 
-
 // 可視判断されたCustomRenderedEntityを、Opaque3dフェーズのbinに加える
-
-#[derive(Default, Deref, DerefMut, Resource)]
-pub struct PendingCustomPhaseItemQueues(pub PendingQueues);
 
 pub fn queue_custom_phase_item(
 
@@ -24,24 +21,24 @@ pub fn queue_custom_phase_item(
 
 ) {
     // コマンドID取得
-    let draw_custom_phase_item = 
+    let draw_custom_phase_item =
         opaque_draw_functions.read().id::<DrawCustomPhaseItemCommands>();
 
     for (view, view_visible_entities, msaa) in views.iter() {
 
-        let Some(opaque_phase) = 
+        let Some(opaque_phase) =
             opaque_render_phases.get_mut(&view.retained_view_entity) else {
                 continue;
             };
-        
-        let Some(render_visible_mesh_entities) = 
+
+        let Some(render_visible_mesh_entities) =
             view_visible_entities.get::<CustomRenderedEntity>() else {
                 continue;
             };
 
-        let view_pending_custom_phase_item_queues = 
+        let view_pending_custom_phase_item_queues =
             pending_custom_phase_item_queues.prepare_for_new_frame(view.retained_view_entity);
-        
+
         // 再特殊化が必要な古い要素をデキュー
         for &main_entity in dirty_specializations.iter_to_dequeue(view.retained_view_entity, render_visible_mesh_entities) {
             opaque_phase.remove(main_entity);
@@ -55,7 +52,7 @@ pub fn queue_custom_phase_item(
             &mut mesh_instances_queued_this_iteration_scratch_space
         ) {
             // パイプライン特殊化
-            let Ok(pipeline_id) = 
+            let Ok(pipeline_id) =
                 pipeline
                 .variants
                 .specialize(&pipeline_cache, CustomPhaseKey(*msaa))

@@ -4,9 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-bevy = {version = "0.20" , default-features = false, features = ["3d", "ui"
-]}
-#, "dynamic_linking"]}
+bevy = {version = "0.20" , default-features = false, features = ["3d", "ui"]} #, "dynamic_linking"]},
 bytemuck = "1.25.2"
 
 
@@ -21,3 +19,11 @@ incremental = true
 opt-level = 0
 debug = "line-tables-only"
 incremental = true
+
+[features]
+default = ["dev"]
+dev = [
+    # release時には追加したくないfeatureをここに
+    # "bevy/dynamic_linking",
+    "bevy/bevy_dev_tools",
+]

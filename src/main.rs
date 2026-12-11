@@ -15,12 +15,25 @@ use custom_item::{
 use setup::setup;
 
 
+#[cfg(feature = "dev")]
+const LOG_FILTER: &str = "wgpu=error,my_crate=debug";
+#[cfg(not(feature = "dev"))]
+const LOG_FILTER: &str = "wgpu=error";
+
+
 fn main() {
 
     let mut app = App::new();
     
     app
-    .add_plugins(DefaultPlugins)
+    .add_plugins(
+        DefaultPlugins.set(
+            LogPlugin {
+                filter: LOG_FILTER.to_string(),
+                ..default()
+            }
+        )
+    )
     .add_plugins(ExtractComponentPlugin::<CustomRenderedEntity>::default())
     .add_systems(Startup, setup);
 
@@ -28,6 +41,8 @@ fn main() {
     .sub_app_mut(RenderApp)
     .init_resource::<CustomPhasePipeline>()
     .init_resource::<PendingCustomPhaseItemQueues>()
+    .init_resource::<DrawFunctions<Opaque3d>>()
+    .init_resource::<ViewBinnedRenderPhases<Opaque3d>>()
     .add_render_command::<Opaque3d, DrawCustomPhaseItemCommands>()
     .add_systems(
         Render,
